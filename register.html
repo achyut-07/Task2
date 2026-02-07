@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="page">
+        <div class="container">
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="schedule.html">Schedule</a>
+                <a href="speakers.html">Speakers</a>
+                <a href="register.html" class="active">Register</a>
+                <a href="about.html">About</a>
+            </nav>
+
+            <header class="hero">
+                <h1>Register for the Event</h1>
+                <p>Reserve your spot and tell us what you want to learn.</p>
+            </header>
+
+            <section class="section form-card">
+                <form class="form-grid" id="register-form">
+                    <div>
+                        <label for="name">Name <span class="required">*</span></label>
+                        <input id="name" type="text" placeholder="Your full name" required>
+                    </div>
+
+                    <div>
+                        <label for="email">Email <span class="required">*</span></label>
+                        <input id="email" type="email" placeholder="you@email.com" required>
+                    </div>
+
+                    <div>
+                        <label for="interest">Domain of Interest</label>
+                        <select id="interest">
+                            <option>Web Development</option>
+                            <option>AI / ML</option>
+                            <option>Cyber Security</option>
+                            <option>Cloud Computing</option>
+                        </select>
+                    </div>
+
+                    <button type="submit">Submit</button>
+                    <div class="status" id="form-status" role="status" aria-live="polite"></div>
+                </form>
+            </section>
+
+            <footer>
+                <p class="footer-brand">© 2026 BeyondInfinity. All rights reserved.</p>
+            </footer>
+        </div>
+    </div>
+    <script>
+        const form = document.getElementById("register-form");
+        const status = document.getElementById("form-status");
+
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+            status.textContent = "Successfully submitted! We will reach out soon.";
+            status.classList.add("show");
+            form.reset();
+        });
+    </script>
+</body>
+</html>
